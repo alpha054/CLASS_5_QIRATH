@@ -1,87 +1,32 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#eaf3e4">
-<title>سورة يس | الآيات ٣٧–٤٨</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>سورة الأنبياء 36–44</title>
 <style>
-:root{--green:#276d2c;--deep:#174b26;--leaf:#5d9c43;--pale:#edf7e6;--line:#d3e5c8;--ink:#211f19}
-*{box-sizing:border-box;margin:0;padding:0}
-body{min-height:100vh;padding:18px 12px 36px;background:linear-gradient(145deg,#f5f8f2,#e4eedf);color:var(--ink);font-family:'Amiri',serif}
-.container{max-width:880px;margin:auto}
-.hero{position:relative;overflow:hidden;text-align:center;padding:25px 16px 22px;margin-bottom:18px;border:1px solid #c9dfbd;border-radius:34px;background:radial-gradient(ellipse at 50% 0%,#fff8d8 0,#f4f8df 43%,#b7dba0 100%);box-shadow:0 8px 24px #244b2510}
-.hero:before,.hero:after{content:"✦";position:absolute;font-size:50px;color:#fff4c1;opacity:.75;top:8px}.hero:before{left:20px}.hero:after{right:20px}
-.moon{font-size:1.2rem;color:#6c963d;letter-spacing:10px}
-h1{font-size:clamp(2.5rem,8vw,4.4rem);line-height:1.35;color:var(--deep);font-weight:700;text-shadow:0 2px #fff}
-.range{display:inline-block;margin-top:7px;padding:5px 24px;border-radius:50px;background:linear-gradient(90deg,#1e5b2a,#397e35);border:2px solid #e8c66d;color:white;font:700 1rem 'Cairo',sans-serif}
-.audio-box{display:flex;align-items:center;gap:16px;background:#ffffffeb;border:1px solid var(--line);border-radius:28px;padding:18px 20px;margin-bottom:20px;box-shadow:0 7px 22px #244b2510}
-.play-main,.play-verse{border:0;border-radius:50%;background:linear-gradient(145deg,#4b9239,#145526);color:white;display:grid;place-items:center;cursor:pointer;box-shadow:0 0 0 5px #e0eed9;flex-shrink:0}
-.play-main{width:66px;height:66px;font-size:1.7rem}
-.audio-content{flex:1;min-width:0}.audio-title{font:700 1.05rem 'Cairo',sans-serif;color:var(--deep);margin-bottom:8px}
-.audio-controls{display:flex;align-items:center;gap:10px}input[type=range]{accent-color:var(--green);min-width:0;flex:1;cursor:pointer}.time{font:600 .8rem 'Cairo',sans-serif;direction:ltr;white-space:nowrap}
-.verse-list{display:flex;flex-direction:column;gap:12px}
-.verse{display:flex;align-items:center;gap:14px;padding:16px;background:#fff;border:1px solid #e1ebda;border-radius:25px;box-shadow:0 5px 15px #254b2510;cursor:pointer;transition:background .2s,border .2s}
-.verse.active{background:#f3ffeb;border:2px solid #59a344;box-shadow:0 8px 18px #38752a18}
-.num{width:42px;height:42px;display:grid;place-items:center;border:2px solid #a9ca95;border-radius:50%;color:var(--deep);font:700 1rem 'Cairo',sans-serif;flex-shrink:0;background:#f7fbf3}
-.ayah{font-size:clamp(1.5rem,4.7vw,2.15rem);line-height:1.9;text-align:right;flex:1;overflow-wrap:anywhere}
-.play-verse{width:43px;height:43px;font-size:1rem}
-.footer{text-align:center;color:#386e2c;font:600 .82rem 'Cairo',sans-serif;background:#e1f1d6;border-radius:24px;padding:12px;margin-top:20px}
-@media(max-width:520px){body{padding:10px 9px 24px}.hero{border-radius:25px;padding:20px 10px}.audio-box{padding:14px 12px;gap:12px;border-radius:23px}.play-main{width:55px;height:55px}.verse{padding:12px 10px;gap:10px;border-radius:20px}.num{width:34px;height:34px;font-size:.85rem}.play-verse{width:36px;height:36px}.ayah{font-size:clamp(1.35rem,5vw,1.8rem)}.time{font-size:.7rem}}
-</style>
-</head>
-<body>
-<main class="container">
-<header class="hero">
-  <div class="moon">☾　✧　☽</div>
-  <h1>سُورَةُ يس</h1>
-  <div class="range">الآيات ٣٧ – ٤٨</div>
-</header>
-<section class="audio-box" aria-label="مشغل التلاوة">
-  <button class="play-main" id="mainPlay" aria-label="تشغيل أو إيقاف">▶</button>
-  <div class="audio-content">
-    <div class="audio-title">♫ استمع إلى سورة يس</div>
-    <div class="audio-controls"><input id="seek" type="range" min="0" max="100" value="0" aria-label="موضع التلاوة"><span class="time" id="clock">00:00 / 00:00</span></div>
-  </div>
-</section>
-<section class="verse-list" id="verses" aria-label="آيات سورة يس"></section>
-<footer class="footer">✨ تلاوة واضحة للأطفال • اضغط على أي آية للاستماع منها • انتقال تلقائي بين الآيات</footer>
-<audio id="audio" preload="metadata"></audio>
-</main>
-<script>
-const verses=[
-{n:37,t:"وَآيَةٌ لَهُمُ اللَّيْلُ نَسْلَخُ مِنْهُ النَّهَارَ فَإِذَا هُمْ مُظْلِمُونَ"},
-{n:38,t:"وَالشَّمْسُ تَجْرِي لِمُسْتَقَرٍّ لَهَا ۚ ذَٰلِكَ تَقْدِيرُ الْعَزِيزِ الْعَلِيمِ"},
-{n:39,t:"وَالْقَمَرَ قَدَّرْنَاهُ مَنَازِلَ حَتَّىٰ عَادَ كَالْعُرْجُونِ الْقَدِيمِ"},
-{n:40,t:"لَا الشَّمْسُ يَنْبَغِي لَهَا أَنْ تُدْرِكَ الْقَمَرَ وَلَا اللَّيْلُ سَابِقُ النَّهَارِ ۚ وَكُلٌّ فِي فَلَكٍ يَسْبَحُونَ"},
-{n:41,t:"وَآيَةٌ لَهُمْ أَنَّا حَمَلْنَا ذُرِّيَّتَهُمْ فِي الْفُلْكِ الْمَشْحُونِ"},
-{n:42,t:"وَخَلَقْنَا لَهُمْ مِنْ مِثْلِهِ مَا يَرْكَبُونَ"},
-{n:43,t:"وَإِنْ نَشَأْ نُغْرِقْهُمْ فَلَا صَرِيخَ لَهُمْ وَلَا هُمْ يُنْقَذُونَ"},
-{n:44,t:"إِلَّا رَحْمَةً مِنَّا وَمَتَاعًا إِلَىٰ حِينٍ"},
-{n:45,t:"وَإِذَا قِيلَ لَهُمُ اتَّقُوا مَا بَيْنَ أَيْدِيكُمْ وَمَا خَلْفَكُمْ لَعَلَّكُمْ تُرْحَمُونَ"},
-{n:46,t:"وَمَا تَأْتِيهِمْ مِنْ آيَةٍ مِنْ آيَاتِ رَبِّهِمْ إِلَّا كَانُوا عَنْهَا مُعْرِضِينَ"},
-{n:47,t:"وَإِذَا قِيلَ لَهُمْ أَنْفِقُوا مِمَّا رَزَقَكُمُ اللَّهُ قَالَ الَّذِينَ كَفَرُوا لِلَّذِينَ آمَنُوا أَنُطْعِمُ مَنْ لَوْ يَشَاءُ اللَّهُ أَطْعَمَهُ إِنْ أَنْتُمْ إِلَّا فِي ضَلَالٍ مُبِينٍ"},
-{n:48,t:"وَيَقُولُونَ مَتَىٰ هَٰذَا الْوَعْدُ إِنْ كُنْتُمْ صَادِقِينَ"}
-];
-const audio=new Audio();audio.preload='metadata';
-const list=document.getElementById('verses'),mainPlay=document.getElementById('mainPlay'),seek=document.getElementById('seek'),clock=document.getElementById('clock');
-let current=0,playing=false,seeking=false;
-function url(n){return "https://everyayah.com/data/Alafasy_128kbps/036"+String(n).padStart(3,'0')+".mp3"}
-function fmt(s){if(!Number.isFinite(s))return"00:00";return String(Math.floor(s/60)).padStart(2,'0')+":"+String(Math.floor(s%60)).padStart(2,'0')}
-function render(){list.innerHTML='';verses.forEach((v,i)=>{const card=document.createElement('article');card.className='verse';card.dataset.index=i;card.innerHTML=`<span class="num">${v.n}</span><div class="ayah" lang="ar">${v.t}</div><button class="play-verse" aria-label="استمع إلى الآية ${v.n}">▶</button>`;card.addEventListener('click',()=>playVerse(i));list.appendChild(card)})}
-function highlight(){[...list.children].forEach((el,i)=>{el.classList.toggle('active',i===current);el.querySelector('.play-verse').textContent=(i===current&&playing)?'Ⅱ':'▶'})}
-function updateClock(){clock.textContent=fmt(audio.currentTime)+" / "+fmt(audio.duration);if(!seeking&&Number.isFinite(audio.duration)&&audio.duration>0)seek.value=audio.currentTime/audio.duration*100}
-async function playVerse(i){if(i<0||i>=verses.length)return;current=i;playing=false;audio.pause();audio.src=url(verses[i].n);audio.load();highlight();try{await audio.play();playing=true;mainPlay.textContent='Ⅱ';highlight()}catch(e){mainPlay.textContent='▶';clock.textContent='اضغط مجددًا لتشغيل التلاوة'}}
-mainPlay.addEventListener('click',async()=>{if(playing){audio.pause();playing=false;mainPlay.textContent='▶';highlight();return}if(!audio.src){await playVerse(current);return}try{await audio.play();playing=true;mainPlay.textContent='Ⅱ';highlight()}catch(e){await playVerse(current)}});
-audio.addEventListener('ended',()=>{if(current<verses.length-1)playVerse(current+1);else{playing=false;mainPlay.textContent='▶';highlight()}});
-audio.addEventListener('play',()=>{playing=true;mainPlay.textContent='Ⅱ';highlight()});
-audio.addEventListener('pause',()=>{playing=false;mainPlay.textContent='▶';highlight()});
-audio.addEventListener('timeupdate',updateClock);audio.addEventListener('loadedmetadata',updateClock);
-seek.addEventListener('input',()=>{seeking=true;if(Number.isFinite(audio.duration))clock.textContent=fmt(seek.value/100*audio.duration)+" / "+fmt(audio.duration)});
-seek.addEventListener('change',()=>{if(Number.isFinite(audio.duration))audio.currentTime=seek.value/100*audio.duration;seeking=false;updateClock()});
-render();highlight();audio.src=url(37);audio.load();
-</script>
-</body>
-</html>
+*{box-sizing:border-box}body{margin:0;background:#071a30;color:#fff;font-family:Arial,"Noto Naskh Arabic",serif}header{text-align:center;padding:18px;color:#d8b66a;border-bottom:1px solid #d8b66a}h1{margin:0;font-size:clamp(25px,3vw,42px)}nav,.controls{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;padding:14px}button{border:1px solid #c5a45d;border-radius:12px;padding:10px 15px;background:#102b48;color:white;font:inherit;cursor:pointer}button.active,button:hover{background:#d8b66a;color:#071a30}main{max-width:1500px;margin:auto;padding:0 18px 28px}.panel{display:none}.panel.active{display:block}.paper,.rules{background:#fff8e8;color:#17283d;border:3px solid #d8b66a;border-radius:18px;padding:clamp(14px,3vw,38px)}.ayah{display:flex;align-items:center;gap:12px;border-bottom:1px solid #ddcfaa;padding:12px 0;cursor:pointer;user-select:none}.ayah:last-child{border:0}.arabic{font-size:clamp(25px,3vw,44px);line-height:1.9;text-align:center;flex:1}.num{border:1px solid #b08b3c;border-radius:50%;min-width:36px;height:36px;display:grid;place-items:center;color:#8a6822}.playing{background:#f4e6bd;border-radius:12px;padding-inline:10px}.rules{margin:12px 0}.rules h2{color:#8a6822}.rule{padding:12px 0;border-bottom:1px solid #ddcfaa}.rule:last-child{border:0}.example{font-size:24px;color:#0b3151;font-weight:bold}.note{text-align:center;color:#d7e0e9;font-size:14px}@media(max-width:600px){.ayah{gap:7px}.arabic{font-size:25px}}
+</style><header><h1>سورة الأنبياء</h1><div>الآيات ٣٦–٤٤</div></header><nav><button class="active" data-tab="recite">صفحة التلاوة</button><button data-tab="tajweed">أحكام التجويد</button></nav><main>
+<section id="recite" class="panel active"><div class="paper" id="verses">
+<div class="ayah" data-ayah="36" role="button" tabindex="0" aria-label="تشغيل أو إيقاف الآية 36" onclick="toggleAyah(36)" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();toggleAyah(36)}"><span class="num">٣٦</span><div class="arabic">وَإِذَا رَءَاكَ ٱلَّذِينَ كَفَرُوا۟ إِن يَتَّخِذُونَكَ إِلَّا هُزُوًا أَهَٰذَا ٱلَّذِي يَذْكُرُ ءَالِهَتَكُمْ وَهُم بِذِكْرِ ٱلرَّحْمَٰنِ هُمْ كَٰفِرُونَ</div></div><div class="ayah" data-ayah="37" role="button" tabindex="0" aria-label="تشغيل أو إيقاف الآية 37" onclick="toggleAyah(37)" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();toggleAyah(37)}"><span class="num">٣٧</span><div class="arabic">خُلِقَ ٱلْإِنسَٰنُ مِنْ عَجَلٍۢ ۚ سَأُورِيكُمْ ءَايَٰتِي فَلَا تَسْتَعْجِلُونِ</div></div><div class="ayah" data-ayah="38" role="button" tabindex="0" aria-label="تشغيل أو إيقاف الآية 38" onclick="toggleAyah(38)" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();toggleAyah(38)}"><span class="num">٣٨</span><div class="arabic">وَيَقُولُونَ مَتَىٰ هَٰذَا ٱلْوَعْدُ إِن كُنتُمْ صَٰدِقِينَ</div></div><div class="ayah" data-ayah="39" role="button" tabindex="0" aria-label="تشغيل أو إيقاف الآية 39" onclick="toggleAyah(39)" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();toggleAyah(39)}"><span class="num">٣٩</span><div class="arabic">لَوْ يَعْلَمُ ٱلَّذِينَ كَفَرُوا۟ حِينَ لَا يَكُفُّونَ عَن وُجُوهِهِمُ ٱلنَّارَ وَلَا عَن ظُهُورِهِمْ وَلَا هُمْ يُنصَرُونَ</div></div><div class="ayah" data-ayah="40" role="button" tabindex="0" aria-label="تشغيل أو إيقاف الآية 40" onclick="toggleAyah(40)" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();toggleAyah(40)}"><span class="num">٤٠</span><div class="arabic">بَلْ تَأْتِيهِم بَغْتَةًۭ فَتَبْهَتُهُمْ فَلَا يَسْتَطِيعُونَ رَدَّهَا وَلَا هُمْ يُنظَرُونَ</div></div><div class="ayah" data-ayah="41" role="button" tabindex="0" aria-label="تشغيل أو إيقاف الآية 41" onclick="toggleAyah(41)" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();toggleAyah(41)}"><span class="num">٤١</span><div class="arabic">وَلَقَدِ ٱسْتُهْزِئَ بِرُسُلٍۢ مِّن قَبْلِكَ فَحَاقَ بِٱلَّذِينَ سَخِرُوا۟ مِنْهُم مَّا كَانُوا۟ بِهِۦ يَسْتَهْزِءُونَ</div></div><div class="ayah" data-ayah="42" role="button" tabindex="0" aria-label="تشغيل أو إيقاف الآية 42" onclick="toggleAyah(42)" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();toggleAyah(42)}"><span class="num">٤٢</span><div class="arabic">قُلْ مَن يَكْلَؤُكُم بِٱلَّيْلِ وَٱلنَّهَارِ مِنَ ٱلرَّحْمَٰنِ ۗ بَلْ هُمْ عَن ذِكْرِ رَبِّهِم مُّعْرِضُونَ</div></div><div class="ayah" data-ayah="43" role="button" tabindex="0" aria-label="تشغيل أو إيقاف الآية 43" onclick="toggleAyah(43)" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();toggleAyah(43)}"><span class="num">٤٣</span><div class="arabic">أَمْ لَهُمْ ءَالِهَةٌۭ تَمْنَعُهُم مِّن دُونِنَا ۚ لَا يَسْتَطِيعُونَ نَصْرَ أَنفُسِهِمْ وَلَا هُم مِّنَّا يُصْحَبُونَ</div></div><div class="ayah" data-ayah="44" role="button" tabindex="0" aria-label="تشغيل أو إيقاف الآية 44" onclick="toggleAyah(44)" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();toggleAyah(44)}"><span class="num">٤٤</span><div class="arabic">بَلْ مَتَّعْنَا هَٰٓؤُلَاءِ وَءَابَاءَهُمْ حَتَّىٰ طَالَ عَلَيْهِمُ ٱلْعُمُرُ ۗ أَفَلَا يَرَوْنَ أَنَّا نَأْتِي ٱلْأَرْضَ نَنقُصُهَا مِنْ أَطْرَافِهَآ ۚ أَفَهُمُ ٱلْغَٰلِبُونَ</div></div></div><div class="controls"><button onclick="stopAudio()">■ إيقاف</button><button onclick="toggleFull()">⛶ ملء الشاشة</button></div><p class="note">تلاوة مشاري العفاسي · اضغط زر الآية للاستماع إليها</p></section>
+<section id="tajweed" class="panel"><div class="rules"><h2>أحكام التجويد في هذا المقطع</h2>
+<div class="rule"><b>الإخفاء الحقيقي:</b> <span class="example">إِن كُنتُمْ</span> (٣٨)، <span class="example">مِن دُونِنَا</span> (٤٣)، <span class="example">ءَالِهَةٌ تَمْنَعُهُمْ</span> (٤٣).</div>
+<div class="rule"><b>الإدغام بغنة:</b> <span class="example">إِن يَتَّخِذُونَكَ</span> (٣٦)، <span class="example">رُسُلٍ مِّن</span> (٤١)، <span class="example">مَن يَكْلَؤُكُم</span> (٤٢).</div>
+<div class="rule"><b>الإظهار الحلقي:</b> <span class="example">مِنْ عَجَلٍ</span> (٣٧)، <span class="example">مِنْهُمْ</span> (٤١).</div>
+<div class="rule"><b>الإخفاء الشفوي:</b> <span class="example">وَهُم بِذِكْرِ</span> (٣٦).</div>
+<div class="rule"><b>الإدغام الشفوي:</b> <span class="example">مِنْهُم مَّا</span> (٤١).</div>
+<div class="rule"><b>غنة النون/الميم المشددتين:</b> <span class="example">ٱلنَّارَ</span> (٣٩)، <span class="example">مَّا</span> (٤١)، <span class="example">مُّعْرِضُونَ</span> (٤٢)، <span class="example">مِّنَّا</span> (٤٣)، <span class="example">أَنَّا</span> (٤٤).</div>
+<div class="rule"><b>المد الطبيعي:</b> <span class="example">إِذَا</span> (٣٦)، <span class="example">يَقُولُونَ</span> (٣٨)، <span class="example">لَا</span> (٣٩)، <span class="example">طَالَ</span> (٤٤).</div>
+<div class="rule"><b>لام شمسية:</b> <span class="example">ٱلَّذِينَ</span> (٣٦)، <span class="example">ٱلنَّهَارِ</span> (٤٢)، <span class="example">ٱلرَّحْمَٰنِ</span> (٤٢).</div></div><p class="note">أمثلة مختارة من الأحكام الواضحة في الآيات ٣٦–٤٤.</p></section></main>
+<audio id="audio"></audio><script>
+const a=document.getElementById('audio');let cont=false,n=36;
+function src(i){return 'https://everyayah.com/data/Alafasy_128kbps/021'+String(i).padStart(3,'0')+'.mp3'}
+function mark(i){document.querySelectorAll('.ayah').forEach(x=>x.classList.toggle('playing',+x.dataset.ayah===i))}
+function playAyah(i){cont=true;n=i;playNow()}
+function toggleAyah(i){
+ if(n===i && !a.paused){a.pause();return}
+ if(n===i && a.paused && a.src){cont=true;a.play().catch(()=>{});return}
+ cont=true;n=i;playNow()
+}
+function playContinuous(){cont=true;n=36;playNow()}
+function playNow(){mark(n);a.src=src(n);a.play().catch(()=>{})}
+a.onended=()=>{if(cont&&n<44){n++;playNow()}else{cont=false;mark(-1)}}
+function pauseAudio(){a.pause()}function stopAudio(){cont=false;a.pause();a.currentTime=0;mark(-1)}
+function toggleFull(){document.fullscreenElement?document.exitFullscreen?.():document.documentElement.requestFullscreen?.()}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.panel').forEach(x=>x.classList.toggle('active',x.id===b.dataset.tab))})
+</script></html>
