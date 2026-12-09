@@ -6,33 +6,27 @@
 <style>
 :root{--navy:#071b36;--navy2:#102b4d;--gold:#e5bd66;--cream:#fff8e8;--ink:#15243a}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#193a60,var(--navy) 65%);color:#fff;font-family:Arial,"Noto Naskh Arabic","Amiri",serif;min-height:100vh}header{text-align:center;padding:24px 14px 16px;border-bottom:1px solid #cba85c66}h1{margin:0;color:var(--gold);font-size:clamp(28px,4vw,48px)}.range{font-size:clamp(17px,2vw,24px);margin:6px 0 10px}.madrasa{font-family:Arial,sans-serif;color:#f4dfad;letter-spacing:.06em;font-size:clamp(13px,1.6vw,20px)}nav{display:flex;justify-content:center;gap:10px;padding:16px;flex-wrap:wrap}.tab,.control{border:1px solid var(--gold);background:#102b4d;color:#fff3d0;border-radius:12px;padding:12px 22px;font-size:17px;cursor:pointer}.tab.active{background:var(--gold);color:#071b36;font-weight:bold}.panel{display:none;padding:0 16px 28px;max-width:1500px;margin:auto}.panel.active{display:block}.ayah{background:var(--cream);color:var(--ink);border:2px solid #d6b76d;border-radius:16px;margin:12px 0;padding:clamp(18px,3vw,34px);font-size:clamp(27px,3.2vw,48px);line-height:2;text-align:center;cursor:pointer;box-shadow:0 5px 15px #0003;transition:.15s}.ayah.playing{outline:4px solid #e5bd66;background:#fff0c9}.num{display:inline-block;color:#9b7025;font-size:.65em;margin-inline:10px}.controls{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:4px 0 16px}.hint{text-align:center;color:#e7d8b4;font:15px Arial,sans-serif;margin:0 0 14px}.tajweed-card{background:#fff8e8;color:#15243a;border:1px solid #d6b76d;border-radius:14px;padding:18px 22px;margin:12px 0;font:18px/1.8 Arial,sans-serif}.tajweed-card h3{color:#8a611c;margin:0 0 8px}.arabic-example{font-family:Arial,"Noto Naskh Arabic",serif;font-size:30px;text-align:right;direction:rtl;margin:8px 0}.rule{color:#075f9a;font-weight:bold}.small{font-size:14px;color:#d9c89f;text-align:center;font-family:Arial,sans-serif}
 </style></head><body>
-<header><h1>سورة الأنبياء</h1><div class="range">الآيات ٥٨ – ٧٢</div><div class="madrasa">HIMAYATHUL ISLAM MADRASA - NADUVATHUR</div></header>
+<header><h1>سورة الأنبياء</h1><div class="range">الآيات ٧٣ – ٨١</div><div class="madrasa">HIMAYATHUL ISLAM MADRASA - NADUVATHUR</div></header>
 <nav><button class="tab active" data-tab="recitation">التلاوة</button><button class="tab" data-tab="tajweed">أحكام التجويد</button></nav>
 <section id="recitation" class="panel active"><div class="controls"><button class="control" id="stop">إيقاف</button><button class="control" id="fullscreen">ملء الشاشة</button></div><p class="hint">اضغط على الآية لبدء التلاوة منها. اضغط الآية نفسها للإيقاف المؤقت أو الاستئناف.</p><div id="ayahs"></div></section>
 <section id="tajweed" class="panel">
-<div class="tajweed-card"><h3>إخفاء حقيقي — إخفاء النون الساكنة</h3><div class="arabic-example">أَن تَوَلَّوْا (٦٤) — مِن دُونِ (٦٦)</div>نون ساكنة بعدها تاء أو دال؛ تُخفى مع الغنة.</div>
-<div class="tajweed-card"><h3>غُنّة — النون أو الميم المشددة</h3><div class="arabic-example">إِنَّهُ (٥٩) — إِنَّكُمْ (٦٤) — ثُمَّ (٦٥)</div>تُؤدّى الغنة في النون والميم المشددتين بمقدار حركتين.</div>
-<div class="tajweed-card"><h3>إدغام بغير غنة</h3><div class="arabic-example">أُفٍّ لَّكُمْ (٦٧)</div>التنوين في «أُفٍّ» جاء بعده حرف اللام، فيُدغم بغير غنة.</div>
-<div class="tajweed-card"><h3>مد طبيعي</h3><div class="arabic-example">قَالُوا (٥٩) — كُونِي (٦٩) — لُوطًا (٧١)</div>يُمد حرف المد حركتين عند عدم وجود همز أو سكون بعده.</div>
-<p class="small">الأمثلة من الآيات ٥٨–٧٢، برواية حفص عن عاصم.</p>
+<div class="tajweed-card"><h3>إخفاء حقيقي — إخفاء النون الساكنة</h3><div class="arabic-example">مِن قَبْلُ (٧٦) — مِنۢ بَأْسِكُمْ (٨٠)</div>نون ساكنة بعدها حرف القاف أو الباء؛ تُخفى مع الغنة.</div>
+<div class="tajweed-card"><h3>غُنّة — النون أو الميم المشددة</h3><div class="arabic-example">إِنَّهُمْ (٧٤) — إِنَّهُ (٧٥) — أَنتُمْ (٨٠)</div>تُؤدّى الغنة في النون والميم المشددتين بمقدار حركتين.</div>
+<div class="tajweed-card"><h3>إدغام بغنة</h3><div class="arabic-example">حُكْمًا وَعِلْمًا (٧٩)</div>التنوين في «حُكْمًا» جاء بعده حرف الواو، فيُدغم بغنة.</div>
+<div class="tajweed-card"><h3>مد طبيعي</h3><div class="arabic-example">وَكَانُوا۟ (٧٣) — نُوحًا (٧٦) — دَاوُۥدَ (٧٨)</div>يُمد حرف المد حركتين عند عدم وجود همز أو سكون بعده.</div>
+<p class="small">الأمثلة من الآيات ٧٣–٨١، برواية حفص عن عاصم.</p>
 </section>
 <script>
 const verses=[
-[58,'فَجَعَلَهُمْ جُذَٰذًا إِلَّا كَبِيرًا لَّهُمْ لَعَلَّهُمْ إِلَيْهِ يَرْجِعُونَ'],
-[59,'قَالُوا۟ مَن فَعَلَ هَٰذَا بِـَٔالِهَتِنَآ إِنَّهُۥ لَمِنَ ٱلظَّٰلِمِينَ'],
-[60,'قَالُوا۟ سَمِعْنَا فَتًى يَذْكُرُهُمْ يُقَالُ لَهُۥٓ إِبْرَٰهِيمُ'],
-[61,'قَالُوا۟ فَأْتُوا۟ بِهِۦ عَلَىٰٓ أَعْيُنِ ٱلنَّاسِ لَعَلَّهُمْ يَشْهَدُونَ'],
-[62,'قَالُوٓا۟ ءَأَنتَ فَعَلْتَ هَٰذَا بِـَٔالِهَتِنَا يَـٰٓإِبْرَٰهِيمُ'],
-[63,'قَالَ بَلْ فَعَلَهُۥ كَبِيرُهُمْ هَٰذَا فَسْـَٔلُوهُمْ إِن كَانُوا۟ يَنطِقُونَ'],
-[64,'فَرَجَعُوٓا۟ إِلَىٰٓ أَنفُسِهِمْ فَقَالُوٓا۟ إِنَّكُمْ أَنتُمُ ٱلظَّٰلِمُونَ'],
-[65,'ثُمَّ نُكِسُوا۟ عَلَىٰ رُءُوسِهِمْ لَقَدْ عَلِمْتَ مَا هَـٰٓؤُلَآءِ يَنطِقُونَ'],
-[66,'قَالَ أَفَتَعْبُدُونَ مِن دُونِ ٱللَّهِ مَا لَا يَنفَعُكُمْ شَيْـًٔا وَلَا يَضُرُّكُمْ'],
-[67,'أُفٍّ لَّكُمْ وَلِمَا تَعْبُدُونَ مِن دُونِ ٱللَّهِ ۖ أَفَلَا تَعْقِلُونَ'],
-[68,'قَالُوا۟ حَرِّقُوهُ وَٱنصُرُوٓا۟ ءَالِهَتَكُمْ إِن كُنتُمْ فَٰعِلِينَ'],
-[69,'قُلْنَا يَـٰنَارُ كُونِي بَرْدًا وَسَلَٰمًا عَلَىٰٓ إِبْرَٰهِيمَ'],
-[70,'وَأَرَادُوا۟ بِهِۦ كَيْدًا فَجَعَلْنَٰهُمُ ٱلْأَخْسَرِينَ'],
-[71,'وَنَجَّيْنَٰهُ وَلُوطًا إِلَى ٱلْأَرْضِ ٱلَّتِي بَٰرَكْنَا فِيهَا لِلْعَٰلَمِينَ'],
-[72,'وَوَهَبْنَا لَهُۥٓ إِسْحَٰقَ وَيَعْقُوبَ نَافِلَةً ۖ وَكُلًّا جَعَلْنَا صَٰلِحِينَ']
+[73,'وَجَعَلْنَـٰهُمْ أَئِمَّةًۭ يَهْدُونَ بِأَمْرِنَا وَأَوْحَيْنَآ إِلَيْهِمْ فِعْلَ ٱلْخَيْرَٰتِ وَإِقَامَ ٱلصَّلَوٰةِ وَإِيتَآءَ ٱلزَّكَوٰةِ ۖ وَكَانُوا۟ لَنَا عَـٰبِدِينَ'],
+[74,'وَلُوطًا ءَاتَيْنَـٰهُ حُكْمًا وَعِلْمًا وَنَجَّيْنَـٰهُ مِنَ ٱلْقَرْيَةِ ٱلَّتِى كَانَت تَّعْمَلُ ٱلْخَبَـٰٓئِثَ ۗ إِنَّهُمْ كَانُوا۟ قَوْمَ سَوْءٍۢ فَـٰسِقِينَ'],
+[75,'وَأَدْخَلْنَـٰهُ فِى رَحْمَتِنَآ ۖ إِنَّهُۥ مِنَ ٱلصَّـٰلِحِينَ'],
+[76,'وَنُوحًا إِذْ نَادَىٰ مِن قَبْلُ فَٱسْتَجَبْنَا لَهُۥ فَنَجَّيْنَـٰهُ وَأَهْلَهُۥ مِنَ ٱلْكَرْبِ ٱلْعَظِيمِ'],
+[77,'وَنَصَرْنَـٰهُ مِنَ ٱلْقَوْمِ ٱلَّذِينَ كَذَّبُوا۟ بِـَٔايَـٰتِنَآ ۚ إِنَّهُمْ كَانُوا۟ قَوْمَ سَوْءٍ فَأَغْرَقْنَـٰهُمْ أَجْمَعِينَ'],
+[78,'وَدَاوُۥدَ وَسُلَيْمَـٰنَ إِذْ يَحْكُمَانِ فِى ٱلْحَرْثِ إِذْ نَفَشَتْ فِيهِ غَنَمُ ٱلْقَوْمِ وَكُنَّا لِحُكْمِهِمْ شَـٰهِدِينَ'],
+[79,'فَفَهَّمْنَـٰهَا سُلَيْمَـٰنَ ۚ وَكُلًّا ءَاتَيْنَا حُكْمًا وَعِلْمًا ۚ وَسَخَّرْنَا مَعَ دَاوُۥدَ ٱلْجِبَالَ يُسَبِّحْنَ وَٱلطَّيْرَ ۚ وَكُنَّا فَـٰعِلِينَ'],
+[80,'وَعَلَّمْنَـٰهُ صَنْعَةَ لَبُوسٍۢ لَّكُمْ لِتُحْصِنَكُم مِّنۢ بَأْسِكُمْ ۖ فَهَلْ أَنتُمْ شَـٰكِرُونَ'],
+[81,'وَلِسُلَيْمَـٰنَ ٱلرِّيحَ عَاصِفَةًۭ تَجْرِى بِأَمْرِهِۦٓ إِلَى ٱلْأَرْضِ ٱلَّتِى بَـٰرَكْنَا فِيهَا ۚ وَكُنَّا بِكُلِّ شَىْءٍ عَـٰلِمِينَ']
 ];
 const box=document.getElementById('ayahs');let current=-1,audio=new Audio();audio.preload='none';
 verses.forEach(([n,t],i)=>{const el=document.createElement('div');el.className='ayah';el.dataset.index=i;el.innerHTML=`${t} <span class="num">۞ ${n}</span>`;el.addEventListener('click',()=>{if(current===i&&!audio.paused){audio.pause();return}if(current===i&&audio.paused){audio.play();return}play(i)});box.appendChild(el)});
