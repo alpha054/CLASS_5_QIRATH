@@ -1,39 +1,355 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>سورة الأنبياء | 58–72</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>سورة الأنبياء | 91–101</title>
+
 <style>
-:root{--navy:#071b36;--navy2:#102b4d;--gold:#e5bd66;--cream:#fff8e8;--ink:#15243a}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#193a60,var(--navy) 65%);color:#fff;font-family:Arial,"Noto Naskh Arabic","Amiri",serif;min-height:100vh}header{text-align:center;padding:24px 14px 16px;border-bottom:1px solid #cba85c66}h1{margin:0;color:var(--gold);font-size:clamp(28px,4vw,48px)}.range{font-size:clamp(17px,2vw,24px);margin:6px 0 10px}.madrasa{font-family:Arial,sans-serif;color:#f4dfad;letter-spacing:.06em;font-size:clamp(13px,1.6vw,20px)}nav{display:flex;justify-content:center;gap:10px;padding:16px;flex-wrap:wrap}.tab,.control{border:1px solid var(--gold);background:#102b4d;color:#fff3d0;border-radius:12px;padding:12px 22px;font-size:17px;cursor:pointer}.tab.active{background:var(--gold);color:#071b36;font-weight:bold}.panel{display:none;padding:0 16px 28px;max-width:1500px;margin:auto}.panel.active{display:block}.ayah{background:var(--cream);color:var(--ink);border:2px solid #d6b76d;border-radius:16px;margin:12px 0;padding:clamp(18px,3vw,34px);font-size:clamp(27px,3.2vw,48px);line-height:2;text-align:center;cursor:pointer;box-shadow:0 5px 15px #0003;transition:.15s}.ayah.playing{outline:4px solid #e5bd66;background:#fff0c9}.num{display:inline-block;color:#9b7025;font-size:.65em;margin-inline:10px}.controls{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:4px 0 16px}.hint{text-align:center;color:#e7d8b4;font:15px Arial,sans-serif;margin:0 0 14px}.tajweed-card{background:#fff8e8;color:#15243a;border:1px solid #d6b76d;border-radius:14px;padding:18px 22px;margin:12px 0;font:18px/1.8 Arial,sans-serif}.tajweed-card h3{color:#8a611c;margin:0 0 8px}.arabic-example{font-family:Arial,"Noto Naskh Arabic",serif;font-size:30px;text-align:right;direction:rtl;margin:8px 0}.rule{color:#075f9a;font-weight:bold}.small{font-size:14px;color:#d9c89f;text-align:center;font-family:Arial,sans-serif}
-</style></head><body>
-<header><h1>سورة الأنبياء</h1><div class="range">الآيات ٧٣ – ٨١</div><div class="madrasa">HIMAYATHUL ISLAM MADRASA - NADUVATHUR</div></header>
-<nav><button class="tab active" data-tab="recitation">التلاوة</button><button class="tab" data-tab="tajweed">أحكام التجويد</button></nav>
-<section id="recitation" class="panel active"><div class="controls"><button class="control" id="stop">إيقاف</button><button class="control" id="fullscreen">ملء الشاشة</button></div><p class="hint">اضغط على الآية لبدء التلاوة منها. اضغط الآية نفسها للإيقاف المؤقت أو الاستئناف.</p><div id="ayahs"></div></section>
-<section id="tajweed" class="panel">
-<div class="tajweed-card"><h3>إخفاء حقيقي — إخفاء النون الساكنة</h3><div class="arabic-example">مِن قَبْلُ (٧٦) — مِنۢ بَأْسِكُمْ (٨٠)</div>نون ساكنة بعدها حرف القاف أو الباء؛ تُخفى مع الغنة.</div>
-<div class="tajweed-card"><h3>غُنّة — النون أو الميم المشددة</h3><div class="arabic-example">إِنَّهُمْ (٧٤) — إِنَّهُ (٧٥) — أَنتُمْ (٨٠)</div>تُؤدّى الغنة في النون والميم المشددتين بمقدار حركتين.</div>
-<div class="tajweed-card"><h3>إدغام بغنة</h3><div class="arabic-example">حُكْمًا وَعِلْمًا (٧٩)</div>التنوين في «حُكْمًا» جاء بعده حرف الواو، فيُدغم بغنة.</div>
-<div class="tajweed-card"><h3>مد طبيعي</h3><div class="arabic-example">وَكَانُوا۟ (٧٣) — نُوحًا (٧٦) — دَاوُۥدَ (٧٨)</div>يُمد حرف المد حركتين عند عدم وجود همز أو سكون بعده.</div>
-<p class="small">الأمثلة من الآيات ٧٣–٨١، برواية حفص عن عاصم.</p>
+:root {
+  --navy:#071b36;
+  --navy2:#102b4d;
+  --gold:#e5bd66;
+  --cream:#fff8e8;
+  --ink:#15243a;
+}
+* { box-sizing:border-box; }
+
+body {
+  margin:0;
+  background:radial-gradient(ellipse at top,#193a60,var(--navy) 65%);
+  color:white;
+  font-family:Arial,"Noto Naskh Arabic","Amiri",serif;
+  min-height:100vh;
+}
+
+header {
+  text-align:center;
+  padding:24px 14px 16px;
+  border-bottom:1px solid #cba85c66;
+}
+
+h1 {
+  margin:0;
+  color:var(--gold);
+  font-size:clamp(28px,4vw,48px);
+}
+
+.range {
+  font-size:clamp(17px,2vw,24px);
+  margin:6px 0 10px;
+}
+
+.madrasa {
+  font-family:Arial,sans-serif;
+  color:#f4dfad;
+  letter-spacing:.06em;
+  font-size:clamp(13px,1.6vw,20px);
+}
+
+nav {
+  display:flex;
+  justify-content:center;
+  gap:10px;
+  padding:16px;
+  flex-wrap:wrap;
+}
+
+.tab,.control {
+  border:1px solid var(--gold);
+  background:#102b4d;
+  color:#fff3d0;
+  border-radius:12px;
+  padding:12px 22px;
+  font-size:17px;
+  cursor:pointer;
+}
+
+.tab.active {
+  background:var(--gold);
+  color:#071b36;
+  font-weight:bold;
+}
+
+.panel {
+  display:none;
+  padding:0 16px 28px;
+  max-width:1500px;
+  margin:auto;
+}
+
+.panel.active { display:block; }
+
+.ayah {
+  background:var(--cream);
+  color:var(--ink);
+  border:2px solid #d6b76d;
+  border-radius:16px;
+  margin:12px 0;
+  padding:clamp(18px,3vw,34px);
+  font-size:clamp(27px,3.2vw,48px);
+  line-height:2;
+  text-align:center;
+  cursor:pointer;
+  box-shadow:0 5px 15px #0003;
+  transition:.15s;
+}
+
+.ayah.playing {
+  outline:4px solid #e5bd66;
+  background:#fff0c9;
+}
+
+.num {
+  display:inline-block;
+  color:#9b7025;
+  font-size:.65em;
+  margin-inline:10px;
+}
+
+.controls {
+  display:flex;
+  justify-content:center;
+  gap:12px;
+  flex-wrap:wrap;
+  margin:4px 0 16px;
+}
+
+.hint {
+  text-align:center;
+  color:#e7d8b4;
+  font:15px Arial,sans-serif;
+  margin:0 0 14px;
+}
+
+.tajweed-card {
+  background:#fff8e8;
+  color:#15243a;
+  border:1px solid #d6b76d;
+  border-radius:14px;
+  padding:18px 22px;
+  margin:12px 0;
+  font:18px/1.8 Arial,sans-serif;
+}
+
+.tajweed-card h3 {
+  color:#8a611c;
+  margin:0 0 8px;
+}
+
+.arabic-example {
+  font-family:Arial,"Noto Naskh Arabic",serif;
+  font-size:30px;
+  text-align:right;
+  direction:rtl;
+  margin:8px 0;
+}
+
+.small {
+  font-size:14px;
+  color:#d9c89f;
+  text-align:center;
+  font-family:Arial,sans-serif;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>سورة الأنبياء</h1>
+  <div class="range">الآيات ٩١ – ١٠١</div>
+  <div class="madrasa">
+    HIMAYATHUL ISLAM MADRASA - NADUVATHUR
+  </div>
+</header>
+
+<nav>
+  <button class="tab active" data-tab="recitation">التلاوة</button>
+  <button class="tab" data-tab="tajweed">أحكام التجويد</button>
+</nav>
+
+<section id="recitation" class="panel active">
+
+  <div class="controls">
+    <button class="control" id="stop">إيقاف</button>
+    <button class="control" id="fullscreen">ملء الشاشة</button>
+  </div>
+
+  <p class="hint">
+    اضغط على الآية لبدء التلاوة منها.
+    اضغط الآية نفسها للإيقاف المؤقت أو الاستئناف.
+  </p>
+
+  <div id="ayahs"></div>
 </section>
+
+<section id="tajweed" class="panel">
+
+  <div class="tajweed-card">
+    <h3>إدغام بغير غنة</h3>
+    <div class="arabic-example">مِن رُّوحِنَا (٩١)</div>
+    النون الساكنة في «مِن» جاء بعدها حرف الراء،
+    فيكون الإدغام بغير غنة.
+  </div>
+
+  <div class="tajweed-card">
+    <h3>إدغام بغنة</h3>
+    <div class="arabic-example">
+      فَمَن يَعْمَلْ (٩٤) — غَفْلَةٍ مِّنْ (٩٧) — زَفِيرٌ وَهُمْ (١٠٠)
+    </div>
+    تنوين أو نون ساكنة جاء بعدها الياء أو الميم أو الواو،
+    فيكون الإدغام بغنة.
+  </div>
+
+  <div class="tajweed-card">
+    <h3>إخفاء حقيقي</h3>
+    <div class="arabic-example">
+      مِن كُلِّ (٩٦) — مِن دُونِ (٩٨) — أَنتُمْ (٩٨)
+    </div>
+    النون الساكنة قبل الكاف أو الدال أو التاء تُخفى مع الغنة.
+  </div>
+
+  <div class="tajweed-card">
+    <h3>إظهار حلقي</h3>
+    <div class="arabic-example">
+      كُلٌّ إِلَيْنَا (٩٣) — قَرْيَةٍ أَهْلَكْنَاهَا (٩٥) — مِنْ هَٰذَا (٩٧)
+    </div>
+    يُظهر التنوين أو النون الساكنة عند مجيء الهمزة أو الهاء بعدها.
+  </div>
+
+  <div class="tajweed-card">
+    <h3>غُنّة — النون أو الميم المشددة</h3>
+    <div class="arabic-example">
+      إِنَّ (٩٢) — أَنَّهُمْ (٩٥) — جَهَنَّمَ (٩٨) — إِنَّ (١٠١)
+    </div>
+    تُؤدّى الغنة في النون والميم المشددتين بمقدار حركتين.
+  </div>
+
+  <div class="tajweed-card">
+    <h3>إدغام شفوي</h3>
+    <div class="arabic-example">
+      وَهُم مِّن (٩٦) — لَهُم مِّنَّا (١٠١)
+    </div>
+    الميم الساكنة إذا جاء بعدها ميم تُدغم مع الغنة.
+  </div>
+
+  <div class="tajweed-card">
+    <h3>مد طبيعي</h3>
+    <div class="arabic-example">
+      رَٰجِعُونَ (٩٣) — كَٰتِبُونَ (٩٤) — خَٰلِدُونَ (٩٩)
+    </div>
+    يمد حرف المد حركتين عند عدم وجود همز أو سكون بعده.
+  </div>
+
+  <p class="small">
+    الأمثلة من الآيات ٩١–١٠١، برواية حفص عن عاصم.
+  </p>
+</section>
+
 <script>
-const verses=[
-[73,'وَجَعَلْنَـٰهُمْ أَئِمَّةًۭ يَهْدُونَ بِأَمْرِنَا وَأَوْحَيْنَآ إِلَيْهِمْ فِعْلَ ٱلْخَيْرَٰتِ وَإِقَامَ ٱلصَّلَوٰةِ وَإِيتَآءَ ٱلزَّكَوٰةِ ۖ وَكَانُوا۟ لَنَا عَـٰبِدِينَ'],
-[74,'وَلُوطًا ءَاتَيْنَـٰهُ حُكْمًا وَعِلْمًا وَنَجَّيْنَـٰهُ مِنَ ٱلْقَرْيَةِ ٱلَّتِى كَانَت تَّعْمَلُ ٱلْخَبَـٰٓئِثَ ۗ إِنَّهُمْ كَانُوا۟ قَوْمَ سَوْءٍۢ فَـٰسِقِينَ'],
-[75,'وَأَدْخَلْنَـٰهُ فِى رَحْمَتِنَآ ۖ إِنَّهُۥ مِنَ ٱلصَّـٰلِحِينَ'],
-[76,'وَنُوحًا إِذْ نَادَىٰ مِن قَبْلُ فَٱسْتَجَبْنَا لَهُۥ فَنَجَّيْنَـٰهُ وَأَهْلَهُۥ مِنَ ٱلْكَرْبِ ٱلْعَظِيمِ'],
-[77,'وَنَصَرْنَـٰهُ مِنَ ٱلْقَوْمِ ٱلَّذِينَ كَذَّبُوا۟ بِـَٔايَـٰتِنَآ ۚ إِنَّهُمْ كَانُوا۟ قَوْمَ سَوْءٍ فَأَغْرَقْنَـٰهُمْ أَجْمَعِينَ'],
-[78,'وَدَاوُۥدَ وَسُلَيْمَـٰنَ إِذْ يَحْكُمَانِ فِى ٱلْحَرْثِ إِذْ نَفَشَتْ فِيهِ غَنَمُ ٱلْقَوْمِ وَكُنَّا لِحُكْمِهِمْ شَـٰهِدِينَ'],
-[79,'فَفَهَّمْنَـٰهَا سُلَيْمَـٰنَ ۚ وَكُلًّا ءَاتَيْنَا حُكْمًا وَعِلْمًا ۚ وَسَخَّرْنَا مَعَ دَاوُۥدَ ٱلْجِبَالَ يُسَبِّحْنَ وَٱلطَّيْرَ ۚ وَكُنَّا فَـٰعِلِينَ'],
-[80,'وَعَلَّمْنَـٰهُ صَنْعَةَ لَبُوسٍۢ لَّكُمْ لِتُحْصِنَكُم مِّنۢ بَأْسِكُمْ ۖ فَهَلْ أَنتُمْ شَـٰكِرُونَ'],
-[81,'وَلِسُلَيْمَـٰنَ ٱلرِّيحَ عَاصِفَةًۭ تَجْرِى بِأَمْرِهِۦٓ إِلَى ٱلْأَرْضِ ٱلَّتِى بَـٰرَكْنَا فِيهَا ۚ وَكُنَّا بِكُلِّ شَىْءٍ عَـٰلِمِينَ']
+const verses = [
+[91,'وَٱلَّتِىٓ أَحْصَنَتْ فَرْجَهَا فَنَفَخْنَا فِيهَا مِن رُّوحِنَا وَجَعَلْنَـٰهَا وَٱبْنَهَآ ءَايَةً لِّلْعَـٰلَمِينَ ۞'],
+[92,'إِنَّ هَـٰذِهِۦٓ أُمَّتُكُمْ أُمَّةً وَٰحِدَةً وَأَنَا۠ رَبُّكُمْ فَٱعْبُدُونِ ۞'],
+[93,'وَتَقَطَّعُوٓا۟ أَمْرَهُم بَيْنَهُمْ ۖ كُلٌّ إِلَيْنَا رَٰجِعُونَ ۞'],
+[94,'فَمَن يَعْمَلْ مِنَ ٱلصَّـٰلِحَـٰتِ وَهُوَ مُؤْمِنٌ فَلَا كُفْرَانَ لِسَعْيِهِۦ وَإِنَّا لَهُۥ كَـٰتِبُونَ ۞'],
+[95,'وَحَرَٰمٌ عَلَىٰ قَرْيَةٍ أَهْلَكْنَـٰهَآ أَنَّهُمْ لَا يَرْجِعُونَ ۞'],
+[96,'حَتَّىٰٓ إِذَا فُتِحَتْ يَأْجُوجُ وَمَأْجُوجُ وَهُم مِّن كُلِّ حَدَبٍ يَنسِلُونَ ۞'],
+[97,'وَٱقْتَرَبَ ٱلْوَعْدُ ٱلْحَقُّ فَإِذَا هِىَ شَـٰخِصَةٌ أَبْصَـٰرُ ٱلَّذِينَ كَفَرُوا۟ يَـٰوَيْلَنَا قَدْ كُنَّا فِى غَفْلَةٍ مِّنْ هَـٰذَا بَلْ كُنَّا ظَـٰلِمِينَ ۞'],
+[98,'إِنَّكُمْ وَمَا تَعْبُدُونَ مِن دُونِ ٱللَّهِ حَصَبُ جَهَنَّمَ أَنتُمْ لَهَا وَٰرِدُونَ ۞'],
+[99,'لَوْ كَانَ هَـٰٓؤُلَآءِ ءَالِهَةً مَّا وَرَدُوهَا ۖ وَكُلٌّ فِيهَا خَـٰلِدُونَ ۞'],
+[100,'لَهُمْ فِيهَا زَفِيرٌ وَهُمْ فِيهَا لَا يَسْمَعُونَ ۞'],
+[101,'إِنَّ ٱلَّذِينَ سَبَقَتْ لَهُم مِّنَّا ٱلْحُسْنَىٰٓ أُو۟لَـٰٓئِكَ عَنْهَا مُبْعَدُونَ ۞']
 ];
-const box=document.getElementById('ayahs');let current=-1,audio=new Audio();audio.preload='none';
-verses.forEach(([n,t],i)=>{const el=document.createElement('div');el.className='ayah';el.dataset.index=i;el.innerHTML=`${t} <span class="num">۞ ${n}</span>`;el.addEventListener('click',()=>{if(current===i&&!audio.paused){audio.pause();return}if(current===i&&audio.paused){audio.play();return}play(i)});box.appendChild(el)});
-function mark(){document.querySelectorAll('.ayah').forEach((e,i)=>e.classList.toggle('playing',i===current&&!audio.paused))}
-function play(i){current=i;audio.pause();audio.src=`https://everyayah.com/data/Alafasy_128kbps/021${String(verses[i][0]).padStart(3,'0')}.mp3`;audio.load();audio.play().catch(()=>{});mark()}
-audio.addEventListener('ended',()=>{if(current<verses.length-1)play(current+1);else{current=-1;mark()}});audio.addEventListener('pause',mark);audio.addEventListener('play',mark);
-document.getElementById('stop').onclick=()=>{audio.pause();audio.currentTime=0;current=-1;mark()};
-document.getElementById('fullscreen').onclick=()=>{if(!document.fullscreenElement)document.documentElement.requestFullscreen?.();else document.exitFullscreen?.()};
-document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id===b.dataset.tab))});
-</script></body></html>
+
+const box = document.getElementById('ayahs');
+let current = -1;
+let audio = new Audio();
+audio.preload = 'none';
+
+verses.forEach(([n,t],i) => {
+  const el = document.createElement('div');
+  el.className = 'ayah';
+  el.dataset.index = i;
+  el.innerHTML = `${t} <span class="num">۞ ${n}</span>`;
+
+  el.addEventListener('click', () => {
+    if (current === i && !audio.paused) {
+      audio.pause();
+      return;
+    }
+
+    if (current === i && audio.paused) {
+      audio.play();
+      return;
+    }
+
+    play(i);
+  });
+
+  box.appendChild(el);
+});
+
+function mark() {
+  document.querySelectorAll('.ayah').forEach((e,i) => {
+    e.classList.toggle(
+      'playing',
+      i === current && !audio.paused
+    );
+  });
+}
+
+function play(i) {
+  current = i;
+  audio.pause();
+
+  audio.src =
+    `https://everyayah.com/data/Alafasy_128kbps/021${String(verses[i][0]).padStart(3,'0')}.mp3`;
+
+  audio.load();
+  audio.play().catch(() => {});
+  mark();
+}
+
+audio.addEventListener('ended', () => {
+  if (current < verses.length - 1) {
+    play(current + 1);
+  } else {
+    current = -1;
+    mark();
+  }
+});
+
+audio.addEventListener('pause', mark);
+audio.addEventListener('play', mark);
+
+document.getElementById('stop').onclick = () => {
+  audio.pause();
+  audio.currentTime = 0;
+  current = -1;
+  mark();
+};
+
+document.getElementById('fullscreen').onclick = () => {
+  if (!document.fullscreenElement) {
+    document.documentElement.requestFullscreen?.();
+  } else {
+    document.exitFullscreen?.();
+  }
+};
+
+document.querySelectorAll('.tab').forEach(b => {
+  b.onclick = () => {
+    document.querySelectorAll('.tab').forEach(x =>
+      x.classList.toggle('active', x === b)
+    );
+
+    document.querySelectorAll('.panel').forEach(p =>
+      p.classList.toggle('active', p.id === b.dataset.tab)
+    );
+  };
+});
+</script>
+
+</body>
+</html>
