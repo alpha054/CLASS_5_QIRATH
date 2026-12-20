@@ -4,174 +4,176 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Surah Al-Hajj | 24–30</title>
+<title>Surah Al-Hajj 31–38</title>
 <style>
-:root{--navy:#071b3a;--gold:#d6ad55;--cream:#fff9e9;--ink:#17243b}
 *{box-sizing:border-box}
-body{margin:0;background:#07152d;color:white;font-family:Arial,sans-serif}
-header{text-align:center;padding:22px 12px;background:linear-gradient(135deg,#071b3a,#173d68);border-bottom:2px solid var(--gold)}
-header h1{font-family:serif;color:#f3d58a;font-size:32px;margin:4px}
-header .range{font-size:17px;margin:8px}
-header .madrasa{color:#e7d7ad;font-size:13px;letter-spacing:1px}
-nav{display:flex;justify-content:center;gap:10px;padding:14px}
-nav button,.control button{border:1px solid var(--gold);background:#102c50;color:#f4d68c;padding:11px 20px;border-radius:9px;font-size:15px;cursor:pointer}
-nav button.active{background:var(--gold);color:#071b3a;font-weight:bold}
-.control{display:flex;justify-content:center;gap:12px;padding:8px;flex-wrap:wrap}
-.control button{min-width:105px}
-#recitation,#tajweed{max-width:950px;margin:auto;padding:10px}
-.ayah{background:var(--cream);color:var(--ink);border-radius:12px;margin:13px 0;padding:19px 17px;box-shadow:0 4px 12px #0005;cursor:pointer;border:2px solid transparent}
-.ayah.playing{border-color:#e1b64f;background:#fff1c9}
-.arabic{font-family:"Amiri","Noto Naskh Arabic","Traditional Arabic",serif;font-size:30px;line-height:2.1;text-align:right;direction:rtl}
-.number{display:inline-flex;align-items:center;justify-content:center;border:1px solid #bd9140;border-radius:50%;width:31px;height:31px;font-size:15px;color:#8a6426;margin-left:9px}
-.hint{text-align:center;color:#c8d5e8;font-size:13px;padding:12px}
-#tajweed{display:none}
-.rule{background:#fff9e9;color:#18263c;border-left:5px solid #d6ad55;border-radius:10px;padding:15px;margin:12px 0}
-.rule h3{color:#8b6422;margin:0 0 8px}
-.example{font-family:serif;font-size:25px;text-align:right;direction:rtl;line-height:1.9}
-footer{text-align:center;color:#d9c58e;padding:25px;font-size:12px}
-@media(max-width:600px){header h1{font-size:27px}.arabic{font-size:27px}.ayah{padding:14px}}
+body{margin:0;background:#101c35;color:#fff;font-family:Arial,sans-serif}
+header{text-align:center;padding:20px 10px;background:#172747;border-bottom:3px solid #d6ad55}
+header h1{font-size:30px;color:#e8c777;margin:5px}
+header p{margin:7px 0;color:#eee}
+.tabs{display:flex;justify-content:center;gap:10px;padding:15px}
+button{border:0;border-radius:8px;padding:11px 20px;font-size:15px;cursor:pointer;background:#d6ad55;color:#172747;font-weight:bold}
+button.active{background:#fff}
+.controls{text-align:center;padding:5px 10px 15px}
+#ayahs{padding:0 12px 25px;max-width:850px;margin:auto}
+.ayah{background:#fff8e9;color:#172747;border:1px solid #d6ad55;border-radius:12px;padding:22px 16px;margin:13px 0;text-align:right;cursor:pointer}
+.arabic{font-family:"Traditional Arabic","Amiri",serif;font-size:32px;line-height:2.1;direction:rtl}
+.number{display:inline-block;color:#a47725;font-size:17px;margin-left:10px}
+#tajweed{display:none;background:#fff8e9;color:#172747;border-radius:12px;padding:20px;margin:10px auto;max-width:850px;line-height:1.9}
+#tajweed h2{color:#9a7127}
+.rule{border-bottom:1px solid #e4d5b5;padding:10px 0}
+.example{font-family:"Traditional Arabic","Amiri",serif;font-size:25px;direction:rtl;text-align:right;color:#8b5d14}
 </style>
 </head>
 <body>
 
 <header>
 <h1>سورة الحج</h1>
-<div class="range">الآيات ٢٤ – ٣٠</div>
-<div class="madrasa">HIMAYATHUL ISLAM MADRASA - NADUVATHUR</div>
+<p>آيات 31 – 38</p>
+<p>HIMAYATHUL ISLAM MADRASA - NADUVATHUR</p>
 </header>
 
-<nav>
-<button id="recTab" class="active" onclick="showTab('recitation')">Recitation</button>
-<button id="tajTab" onclick="showTab('tajweed')">Tajweed</button>
-</nav>
-
-<div class="control">
-<button onclick="stopAudio()">■ Stop</button>
-<button onclick="toggleFullscreen()">⛶ Fullscreen</button>
+<div class="tabs">
+<button id="recBtn" class="active" onclick="showTab('rec')">Recitation</button>
+<button id="tajBtn" onclick="showTab('taj')">Tajweed</button>
 </div>
 
-<div class="hint">ആയത്തിൽ സ്പർശിച്ചാൽ ഓഡിയോ ആരംഭിക്കും. വീണ്ടും സ്പർശിച്ചാൽ Pause / Resume ചെയ്യാം.</div>
+<div class="controls">
+<button onclick="stopAudio()">Stop</button>
+<button onclick="toggleFullscreen()">Full Screen</button>
+</div>
 
-<section id="recitation"></section>
+<div id="ayahs">
 
-<section id="tajweed">
+<div class="ayah" onclick="playAyah(31)">
+<div class="arabic">حُنَفَاءَ لِلَّهِ غَيْرَ مُشْرِكِينَ بِهِ ۚ وَمَن يُشْرِكْ بِاللَّهِ فَكَأَنَّمَا خَرَّ مِنَ السَّمَاءِ فَتَخْطَفُهُ الطَّيْرُ أَوْ تَهْوِي بِهِ الرِّيحُ فِي مَكَانٍ سَحِيقٍ <span class="number">٣١</span></div>
+</div>
+
+<div class="ayah" onclick="playAyah(32)">
+<div class="arabic">ذَٰلِكَ وَمَن يُعَظِّمْ شَعَائِرَ اللَّهِ فَإِنَّهَا مِن تَقْوَى الْقُلُوبِ <span class="number">٣٢</span></div>
+</div>
+
+<div class="ayah" onclick="playAyah(33)">
+<div class="arabic">لَكُمْ فِيهَا مَنَافِعُ إِلَىٰ أَجَلٍ مُّسَمًّى ثُمَّ مَحِلُّهَا إِلَى الْبَيْتِ الْعَتِيقِ <span class="number">٣٣</span></div>
+</div>
+
+<div class="ayah" onclick="playAyah(34)">
+<div class="arabic">وَلِكُلِّ أُمَّةٍ جَعَلْنَا مَنسَكًا لِّيَذْكُرُوا اسْمَ اللَّهِ عَلَىٰ مَا رَزَقَهُم مِّنۢ بَهِيمَةِ الْأَنْعَامِ ۗ فَإِلَٰهُكُمْ إِلَٰهٌ وَاحِدٌ فَلَهُ أَسْلِمُوا ۗ وَبَشِّرِ الْمُخْبِتِينَ <span class="number">٣٤</span></div>
+</div>
+
+<div class="ayah" onclick="playAyah(35)">
+<div class="arabic">الَّذِينَ إِذَا ذُكِرَ اللَّهُ وَجِلَتْ قُلُوبُهُمْ وَالصَّابِرِينَ عَلَىٰ مَا أَصَابَهُمْ وَالْمُقِيمِي الصَّلَاةِ وَمِمَّا رَزَقْنَاهُمْ يُنفِقُونَ <span class="number">٣٥</span></div>
+</div>
+
+<div class="ayah" onclick="playAyah(36)">
+<div class="arabic">وَالْبُدْنَ جَعَلْنَاهَا لَكُم مِّن شَعَائِرِ اللَّهِ لَكُمْ فِيهَا خَيْرٌ ۖ فَاذْكُرُوا اسْمَ اللَّهِ عَلَيْهَا صَوَافَّ ۖ فَإِذَا وَجَبَتْ جُنُوبُهَا فَكُلُوا مِنْهَا وَأَطْعِمُوا الْقَانِعَ وَالْمُعْتَرَّ ۚ كَذَٰلِكَ سَخَّرْنَاهَا لَكُمْ لَعَلَّكُمْ تَشْكُرُونَ <span class="number">٣٦</span></div>
+</div>
+
+<div class="ayah" onclick="playAyah(37)">
+<div class="arabic">لَن يَنَالَ اللَّهَ لُحُومُهَا وَلَا دِمَاؤُهَا وَلَٰكِن يَنَالُهُ التَّقْوَىٰ مِنكُمْ ۚ كَذَٰلِكَ سَخَّرَهَا لَكُمْ لِتُكَبِّرُوا اللَّهَ عَلَىٰ مَا هَدَاكُمْ ۗ وَبَشِّرِ الْمُحْسِنِينَ <span class="number">٣٧</span></div>
+</div>
+
+<div class="ayah" onclick="playAyah(38)">
+<div class="arabic">إِنَّ اللَّهَ يُدَافِعُ عَنِ الَّذِينَ آمَنُوا ۗ إِنَّ اللَّهَ لَا يُحِبُّ كُلَّ خَوَّانٍ كَفُورٍ <span class="number">٣٨</span></div>
+</div>
+
+</div>
+
+<div id="tajweed">
+<h2>തജ്‌വീദ് നിയമങ്ങൾ</h2>
 
 <div class="rule">
-<h3>غُنَّة — ഗുന്നത്ത്</h3>
-<p>നൂൻ മുശദ്ദദ, മീം മുശദ്ദദ എന്നിവയിൽ ഗുന്നത്ത് ചെയ്യണം.</p>
-<div class="example">إِنَّ الَّذِينَ</div>
-<div class="example">ثُمَّ</div>
+<strong>1. ഗുന്ന</strong>
+<p>ശദ്ദയുള്ള നൂൻ അല്ലെങ്കിൽ മീം വന്നാൽ രണ്ട് ഹറകത്ത് ഗുന്നയോടെ വായിക്കുക.</p>
+<div class="example">فَكَأَنَّمَا</div>
 <div class="example">إِنَّ اللَّهَ</div>
 </div>
 
 <div class="rule">
-<h3>إِدْغَام بِغُنَّة — ഇദ്ഗാം ബിഗുന്ന</h3>
-<p>തൻവീൻ അല്ലെങ്കിൽ നൂൻ സാകിനയ്ക്ക് ശേഷം ي ن م و എന്നീ അക്ഷരങ്ങൾ വരുമ്പോൾ.</p>
-<div class="example">لِبَاسًا وَلِبَاسُ</div>
-<div class="example">مِن مَّقَامِ إِبْرَاهِيمَ</div>
+<strong>2. ഇഖ്ഫാ ഹഖീഖി</strong>
+<p>നൂൻ സാകിനയ്ക്കോ തൻവീനിനോ ശേഷം ഇഖ്ഫാ അക്ഷരങ്ങൾ വന്നാൽ ഗുന്നയോടെ മറച്ചുവായിക്കുക.</p>
+<div class="example">مَن يُشْرِكْ</div>
+<div class="example">مِن تَقْوَى</div>
+<div class="example">مَنسَكًا</div>
 </div>
 
 <div class="rule">
-<h3>إِخْفَاء — ഇഖ്ഫാ</h3>
-<p>നൂൻ സാകിനയോ തൻവീനോ ഇഖ്ഫാ അക്ഷരത്തിന് മുമ്പിൽ വരുമ്പോൾ.</p>
-<div class="example">مِن كُلِّ فَجٍّ</div>
-<div class="example">مَن يُرِدْ</div>
+<strong>3. ഇദ്ഗാം ബിഗുന്ന</strong>
+<p>നൂൻ സാകിനയ്ക്കോ തൻവീനിനോ ശേഷം ي ن م و അക്ഷരങ്ങളിൽ ഒന്ന് വന്നാൽ ഗുന്നയോടെ ലയിപ്പിച്ച് വായിക്കുക.</p>
+<div class="example">أَجَلٍ مُّسَمًّى</div>
+<div class="example">مِن مَّنَافِعُ</div>
 </div>
 
 <div class="rule">
-<h3>إِظْهَار — ഇദ്ഹാർ</h3>
-<p>നൂൻ സാകിനയ്ക്ക് ശേഷം തൊണ്ടയിൽനിന്നുള്ള ഇദ്ഹാർ അക്ഷരങ്ങൾ വരുമ്പോൾ.</p>
-<div class="example">مِنْ أَصْحَابِ</div>
+<strong>4. ഇഖ്ഫാ ശഫവി</strong>
+<p>മീം സാകിനയ്ക്ക് ശേഷം ب വന്നാൽ ഗുന്നയോടെ മറച്ചുവായിക്കുക.</p>
+<div class="example">مِّنۢ بَهِيمَةِ</div>
 </div>
 
 <div class="rule">
-<h3>مَدّ طَبِيعِي — മദ്ദ് ത്വബീഈ</h3>
-<p>രണ്ട് ഹറകത്ത് നീട്ടിവായിക്കേണ്ട മദ്ദ്.</p>
-<div class="example">الطَّيِّبِ</div>
-<div class="example">الْحَمِيدِ</div>
-<div class="example">الْبَيْتِ</div>
+<strong>5. ഇദ്ഗാം ശഫവി</strong>
+<p>മീം സാകിനയ്ക്ക് ശേഷം മീം വന്നാൽ ഗുന്നയോടെ ചേർത്തുവായിക്കുക.</p>
+<div class="example">لَكُم مِّن</div>
 </div>
 
 <div class="rule">
-<h3>مَدّ مُتَّصِل — മദ്ദ് മുത്സ്വിൽ</h3>
-<p>മദ്ദ് അക്ഷരത്തിന് ശേഷം അതേ വാക്കിൽ ഹംസ വന്നാൽ.</p>
-<div class="example">سَوَاءً الْعَاكِفُ</div>
-<div class="example">الْبَادِ</div>
+<strong>6. ഇദ്ഗാം ബിലാ ഗുന്ന</strong>
+<p>തൻവീനിന് ശേഷം ل വന്നാൽ ഗുന്നയില്ലാതെ ലയിപ്പിച്ച് വായിക്കുക.</p>
+<div class="example">مَنسَكًا لِّيَذْكُرُوا</div>
 </div>
 
 <div class="rule">
-<h3>قَلْقَلَة — ഖൽഖല</h3>
-<p>ق ط ب ج د എന്നീ അക്ഷരങ്ങൾ സാകിനാകുമ്പോൾ ശബ്ദം പ്രതിധ്വനിപ്പിക്കുക.</p>
-<div class="example">الْمَسْجِدِ</div>
+<strong>7. മദ്ദ് തബീഈ</strong>
+<p>മദ്ദ് അക്ഷരങ്ങൾ രണ്ട് ഹറകത്ത് നീട്ടി വായിക്കുക.</p>
+<div class="example">فِيهَا</div>
+<div class="example">قُلُوبُهُمْ</div>
 </div>
 
-</section>
+</div>
 
-<footer>AL-HAJJ • AYAH 24–30</footer>
+<audio id="audio"></audio>
 
 <script>
-const verses=[
-[24,"وَهُدُوا إِلَى الطَّيِّبِ مِنَ الْقَوْلِ وَهُدُوا إِلَىٰ صِرَاطِ الْحَمِيدِ"],
-[25,"إِنَّ الَّذِينَ كَفَرُوا وَيَصُدُّونَ عَن سَبِيلِ اللَّهِ وَالْمَسْجِدِ الْحَرَامِ الَّذِي جَعَلْنَاهُ لِلنَّاسِ سَوَاءً الْعَاكِفُ فِيهِ وَالْبَادِ ۚ وَمَن يُرِدْ فِيهِ بِإِلْحَادٍ بِظُلْمٍ نُّذِقْهُ مِنْ عَذَابٍ أَلِيمٍ"],
-[26,"وَإِذْ بَوَّأْنَا لِإِبْرَاهِيمَ مَكَانَ الْبَيْتِ أَن لَّا تُشْرِكْ بِي شَيْئًا وَطَهِّرْ بَيْتِيَ لِلطَّائِفِينَ وَالْقَائِمِينَ وَالرُّكَّعِ السُّجُودِ"],
-[27,"وَأَذِّن فِي النَّاسِ بِالْحَجِّ يَأْتُوكَ رِجَالًا وَعَلَىٰ كُلِّ ضَامِرٍ يَأْتِينَ مِن كُلِّ فَجٍّ عَمِيقٍ"],
-[28,"لِّيَشْهَدُوا مَنَافِعَ لَهُمْ وَيَذْكُرُوا اسْمَ اللَّهِ فِي أَيَّامٍ مَّعْلُومَاتٍ عَلَىٰ مَا رَزَقَهُم مِّن بَهِيمَةِ الْأَنْعَامِ ۖ فَكُلُوا مِنْهَا وَأَطْعِمُوا الْبَائِسَ الْفَقِيرَ"],
-[29,"ثُمَّ لْيَقْضُوا تَفَثَهُمْ وَلْيُوفُوا نُذُورَهُمْ وَلْيَطَّوَّفُوا بِالْبَيْتِ الْعَتِيقِ"],
-[30,"ذَٰلِكَ وَمَن يُعَظِّمْ حُرُمَاتِ اللَّهِ فَهُوَ خَيْرٌ لَّهُ عِندَ رَبِّهِ ۗ وَأُحِلَّتْ لَكُمُ الْأَنْعَامُ إِلَّا مَا يُتْلَىٰ عَلَيْكُمْ ۖ فَاجْتَنِبُوا الرِّجْسَ مِنَ الْأَوْثَانِ وَاجْتَنِبُوا قَوْلَ الزُّورِ"]
-];
+let currentAyah=0;
+let audio=document.getElementById("audio");
 
-const container=document.getElementById("recitation");
-verses.forEach(([n,txt])=>{
- const card=document.createElement("div");
- card.className="ayah";
- card.dataset.ayah=n;
- card.innerHTML=`<div class="arabic">${txt}<span class="number">${n}</span></div>`;
- card.addEventListener("click",()=>playAyah(n));
- container.appendChild(card);
-});
-
-let audio=new Audio();
-let currentAyah=null;
-
-function markPlaying(n){
- document.querySelectorAll(".ayah").forEach(el=>{
-  el.classList.toggle("playing",Number(el.dataset.ayah)===n);
- });
-}
 function playAyah(n){
- if(currentAyah===n){
-  if(audio.paused) audio.play();
-  else audio.pause();
+ if(currentAyah===n && !audio.paused){
+  audio.pause();
   return;
  }
  currentAyah=n;
- markPlaying(n);
- audio.src=`https://everyayah.com/data/Alafasy_128kbps/022${String(n).padStart(3,"0")}.mp3`;
- audio.play().catch(()=>{});
+ audio.src="https://everyayah.com/data/Alafasy_128kbps/022"+String(n).padStart(3,"0")+".mp3";
+ audio.play();
 }
+
 audio.addEventListener("ended",()=>{
- if(currentAyah!==null && currentAyah<30){
+ if(currentAyah<38){
   playAyah(currentAyah+1);
  }else{
-  currentAyah=null;
-  markPlaying(-1);
+  currentAyah=0;
  }
 });
+
 function stopAudio(){
  audio.pause();
  audio.currentTime=0;
- currentAyah=null;
- markPlaying(-1);
+ currentAyah=0;
 }
+
 function showTab(tab){
- document.getElementById("recitation").style.display=tab==="recitation"?"block":"none";
- document.getElementById("tajweed").style.display=tab==="tajweed"?"block":"none";
- document.getElementById("recTab").classList.toggle("active",tab==="recitation");
- document.getElementById("tajTab").classList.toggle("active",tab==="tajweed");
+ document.getElementById("ayahs").style.display=tab==="rec"?"block":"none";
+ document.getElementById("tajweed").style.display=tab==="taj"?"block":"none";
+ document.getElementById("recBtn").classList.toggle("active",tab==="rec");
+ document.getElementById("tajBtn").classList.toggle("active",tab==="taj");
 }
+
 function toggleFullscreen(){
- if(!document.fullscreenElement) document.documentElement.requestFullscreen?.();
- else document.exitFullscreen?.();
+ if(!document.fullscreenElement){
+  document.documentElement.requestFullscreen();
+ }else{
+  document.exitFullscreen();
+ }
 }
 </script>
 </body>
